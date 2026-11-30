@@ -412,12 +412,101 @@
       </div>
 
       <!-- Two-Column Host Showcase (Matches Image 1000026675.jpg Portraits) -->
+
+      <!-- Two-Column Host Showcase (Matches Image 1000026675.jpg Portraits) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
         
         <!-- HOST 1 CARD (Left portrait from 1000026675.jpg) -->
-      <div class="relative w-full bg-neutral-900 overflow-hidden">
-        <!-- Cropped / Object-positioned portrait from 1000026675.jpg -->
-	<image src="img/1000026662.jpg" class="w-100" />
-      </div>
+        <article class="bg-charcoal border border-ash rounded-3xl overflow-hidden flex flex-col group hover:border-white/40 transition-colors">
+          <div class="relative aspect-[4/4] w-full bg-neutral-900 overflow-hidden">
+            <!-- Cropped / Object-positioned portrait from 1000026675.jpg -->
+            <img 
+              src="img/1000026707.jpg" 
+              alt="Co-Host One Portrait" 
+              class="w-full h-full object-cover object-[18%_82%] scale-125 grayscale contrast-115 group-hover:scale-[1.28] transition-transform duration-700"
+              onerror="this.style.display='none'; document.getElementById('host1-fallback').classList.remove('hidden');"
+            />
+            <!-- Monochrome Portrait Fallback -->
+            <div id="host1-fallback" class="hidden w-full h-full bg-gradient-to-b from-neutral-800 to-obsidian flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-24 h-24 rounded-full border-2 border-white/30 flex items-center justify-center mb-4">
+                <span class="font-script text-4xl text-white">H1</span>
+              </div>
+              <span class="font-display text-xs tracking-[0.25em] uppercase text-silver">Co-Host Portrait</span>
+            </div>
+
+            <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-ash text-[11px] font-display tracking-widest uppercase text-white">
+              Co-Host • 01
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">Graciela</h3>
+                <span class="font-script text-2xl text-silver">Co-Creator</span>
+              </div>
+              <p class="text-silver text-sm sm:text-base leading-relaxed">
+                Passionate about ...
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-ash flex items-center justify-between">
+              <span class="text-xs text-neutral-500 uppercase tracking-wider">Scripture & Story</span>
+              <div class="flex items-center gap-3">
+                <a href="#top" aria-label="Instagram" class="p-2 rounded-full bg-obsidian border border-ash text-silver hover:text-white hover:border-white transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- HOST 2 CARD (Right portrait from 1000026675.jpg) -->
+        <article class="bg-charcoal border border-ash rounded-3xl overflow-hidden flex flex-col group hover:border-white/40 transition-colors">
+          <div class="relative aspect-[4/4] w-full bg-neutral-900 overflow-hidden">
+            <!-- Cropped / Object-positioned portrait from 1000026675.jpg -->
+            <img 
+              src="img/1000026708.jpg" 
+              alt="Co-Host Two Portrait" 
+              class="w-full h-full object-cover object-[82%_82%] scale-125 grayscale contrast-115 group-hover:scale-[1.28] transition-transform duration-700"
+              onerror="this.style.display='none'; document.getElementById('host2-fallback').classList.remove('hidden');"
+            />
+            <!-- Monochrome Portrait Fallback -->
+            <div id="host2-fallback" class="hidden w-full h-full bg-gradient-to-b from-neutral-800 to-obsidian flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-24 h-24 rounded-full border-2 border-white/30 flex items-center justify-center mb-4">
+                <span class="font-script text-4xl text-white">H2</span>
+              </div>
+              <span class="font-display text-xs tracking-[0.25em] uppercase text-silver">Co-Host Portrait</span>
+            </div>
+
+            <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-ash text-[11px] font-display tracking-widest uppercase text-white">
+              Co-Host • 02
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">Jeanine</h3>
+                <span class="font-script text-2xl text-silver">Co-Creator</span>
+              </div>
+              <p class="text-silver text-sm sm:text-base leading-relaxed">
+                Driven by ...
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-ash flex items-center justify-between">
+              <span class="text-xs text-neutral-500 uppercase tracking-wider">Grace & Testimony</span>
+              <div class="flex items-center gap-3">
+                <a href="#top" aria-label="Instagram" class="p-2 rounded-full bg-obsidian border border-ash text-silver hover:text-white hover:border-white transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>        
     </div>
   </section>
 
