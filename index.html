@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>His Witness Podcast — Airing January 7, 2027</title>
+
+  <!-- Google Fonts: Expressive Script ('Alex Brush'), Condensed Display ('Oswald'), and Clean UI ('Inter') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+            graphite: '#1E1E1E',
+            ash: '#262626',
+            silver: '#A3A3A3',
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            display: ['"Oswald"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom monochrome grain & scrollbar styling */
+    body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle studio noise texture overlay */
+    .studio-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Custom audio equalizer bars for active episode playback */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #525252;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-white selection:text-obsidian">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/90 backdrop-blur-md border-b border-ash">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo Lockup -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-full border-2 border-white flex items-center justify-center bg-charcoal overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+          <!-- Mini Microphone + Waveform SVG Icon -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="block font-script text-2xl sm:text-3xl text-white -mb-1">His Witness</span>
+          <span class="block font-display text-xs sm:text-sm tracking-[0.28em] font-bold text-white uppercase">PODCAST</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider uppercase text-silver">
+        <a href="#about" class="hover:text-white transition-colors py-2">About</a>
+        <a href="#hosts" class="hover:text-white transition-colors py-2">Hosts</a>
+        <a href="#episodes" class="hover:text-white transition-colors py-2">Episodes</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="openNotifyModal()" class="px-4 sm:px-5 py-2.5 rounded-full bg-white text-obsidian font-display font-semibold text-xs sm:text-sm tracking-widest uppercase hover:bg-neutral-200 transition-all shadow-lg shadow-white/5 cursor-pointer">
+          Notify Me
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-ash text-white hover:bg-charcoal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-ash px-6 py-4 space-y-3">
+      <a href="#about" class="block py-2 text-sm font-display tracking-widest uppercase text-silver hover:text-white mobile-nav-link">About</a>
+      <a href="#hosts" class="block py-2 text-sm font-display tracking-widest uppercase text-silver hover:text-white mobile-nav-link">Hosts</a>
+      <a href="#episodes" class="block py-2 text-sm font-display tracking-widest uppercase text-silver hover:text-white mobile-nav-link">Episodes</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION                                                          -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative studio-grain border-b border-ash overflow-hidden">
+    <!-- Subtle radial spotlight -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.07),transparent_55%)] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Column: Brand Typography, Airing Badge, Countdown & Platform Links -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          
+          <!-- Editorial Airing Tag -->
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-ash bg-charcoal/90">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span class="font-display text-xs sm:text-sm tracking-[0.25em] uppercase text-white">
+              Airing January 7, 2027
+            </span>
+          </div>
+
+          <!-- Brand Wordmark matching Uploaded Graphics -->
+          <div class="pt-1">
+            <h1 class="leading-none">
+              <span class="block font-script text-6xl sm:text-7xl lg:text-8xl text-white font-normal drop-shadow-sm">
+                His Witness
+              </span>
+              <span class="block font-display text-6xl sm:text-7xl lg:text-[6.25rem] font-bold tracking-tight uppercase text-white -mt-2 sm:-mt-4">
+                PODCAST
+              </span>
+            </h1>
+
+            <!-- Custom Signature Soundwave Divider matching the Logo -->
+            <div class="mt-4 flex items-center justify-center lg:justify-start">
+              <svg class="w-64 sm:w-80 h-10 text-white" viewBox="0 0 320 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="0" y1="20" x2="72" y2="20" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="75" cy="20" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <!-- Waveform vertical bars -->
+                <line x1="84" y1="15" x2="84" y2="25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="91" y1="11" x2="91" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="98" y1="16" x2="98" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="105" y1="8" x2="105" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="112" y1="13" x2="112" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="119" y1="4" x2="119" y2="36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="126" y1="9" x2="126" y2="31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="133" y1="15" x2="133" y2="25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="140" y1="18" x2="140" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="147" y1="12" x2="147" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="154" y1="7" x2="154" y2="33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="161" y1="14" x2="161" y2="26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="168" y1="10" x2="168" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="175" y1="16" x2="175" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="182" y1="13" x2="182" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="191" cy="20" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="194" y1="20" x2="320" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="text-silver text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Unfiltered conversations, lived testimonies, and honest reflections on walking with faith in the modern world. Join us at the mic starting <strong class="text-white font-medium">January 7, 2027</strong>.
+          </p>
+
+          <!-- Live Countdown Timer to January 7, 2027 -->
+          <div class="pt-1">
+            <p class="text-[11px] font-display tracking-[0.25em] uppercase text-silver mb-3">Countdown to Premiere</p>
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto lg:mx-0">
+              <div class="bg-charcoal border border-ash rounded-2xl p-3 sm:p-4 text-center">
+                <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-bold text-white">--</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-silver">Days</span>
+              </div>
+              <div class="bg-charcoal border border-ash rounded-2xl p-3 sm:p-4 text-center">
+                <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-bold text-white">--</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-silver">Hours</span>
+              </div>
+              <div class="bg-charcoal border border-ash rounded-2xl p-3 sm:p-4 text-center">
+                <span id="cd-mins" class="block font-display text-2xl sm:text-3xl font-bold text-white">--</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-silver">Mins</span>
+              </div>
+              <div class="bg-charcoal border border-ash rounded-2xl p-3 sm:p-4 text-center">
+                <span id="cd-secs" class="block font-display text-2xl sm:text-3xl font-bold text-white">--</span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-silver">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Platform Links -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <button onclick="playEpisode(0)" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-obsidian font-display font-semibold tracking-widest uppercase text-sm flex items-center justify-center gap-2.5 hover:bg-neutral-200 transition-all cursor-pointer">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Listen to Trailer
+            </button>
+
+            <button onclick="openNotifyModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-white/30 bg-charcoal/60 text-white font-display font-medium tracking-widest uppercase text-sm hover:border-white hover:bg-charcoal transition-all cursor-pointer">
+              Get Launch Alert
+            </button>
+          </div>
+
+          <!-- Streaming Platforms Bar -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs text-silver">
+            <span class="uppercase tracking-widest text-[11px] text-neutral-500">Coming Soon On:</span>
+            <a href="#episodes" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              Spotify
+            </a>
+            <a href="#episodes" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-7c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5z"/></svg>
+              Apple Podcasts
+            </a>
+            <a href="#episodes" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Circular Cover Artwork Medallion (Matches Image 1000026678.jpg) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-white bg-obsidian shadow-[0_0_80px_rgba(255,255,255,0.12)] overflow-hidden flex items-center justify-center group">
+            
+            <!-- Primary Uploaded Cover Image with Artistic Vector Fallback -->
+            <img 
+              src="1000026678.jpg" 
+              alt="His Witness Podcast Cover Artwork" 
+              class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700"
+              onerror="this.style.display='none'; document.getElementById('cover-art-fallback').classList.remove('hidden');"
+            />
+
+            <!-- High-Contrast Monochrome Studio Medallion Fallback (Exact visual recreation of 1000026678.jpg) -->
+            <div id="cover-art-fallback" class="hidden w-full h-full bg-gradient-to-br from-neutral-800 via-obsidian to-black p-6 flex flex-col items-center justify-center relative select-none">
+              <!-- Stylized Studio Condenser Mic & Headphones SVG -->
+              <svg class="absolute -left-6 -bottom-4 w-52 h-52 text-white/20" viewBox="0 0 200 200" fill="none">
+                <circle cx="75" cy="70" r="46" stroke="currentColor" stroke-width="10"/>
+                <rect x="45" y="105" width="44" height="75" rx="22" transform="rotate(-35 45 105)" fill="currentColor"/>
+                <line x1="35" y1="120" x2="85" y2="120" stroke="#0A0A0A" stroke-width="2"/>
+                <line x1="40" y1="130" x2="90" y2="130" stroke="#0A0A0A" stroke-width="2"/>
+                <line x1="45" y1="140" x2="95" y2="140" stroke="#0A0A0A" stroke-width="2"/>
+              </svg>
+              <div class="relative z-10 text-center">
+                <span class="block font-script text-4xl sm:text-5xl text-white">His Witness</span>
+                <span class="block font-display text-4xl sm:text-5xl font-bold tracking-tight text-white -mt-2">PODCAST</span>
+                <div class="mt-3 flex justify-center">
+                  <svg class="w-44 h-6 text-white" viewBox="0 0 200 30" fill="none">
+                    <line x1="0" y1="15" x2="40" y2="15" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="50" y1="8" x2="50" y2="22" stroke="currentColor" stroke-width="2"/>
+                    <line x1="60" y1="4" x2="60" y2="26" stroke="currentColor" stroke-width="2"/>
+                    <line x1="70" y1="10" x2="70" y2="20" stroke="currentColor" stroke-width="2"/>
+                    <line x1="80" y1="2" x2="80" y2="28" stroke="currentColor" stroke-width="2"/>
+                    <line x1="90" y1="7" x2="90" y2="23" stroke="currentColor" stroke-width="2"/>
+                    <line x1="100" y1="4" x2="100" y2="26" stroke="currentColor" stroke-width="2"/>
+                    <line x1="110" y1="9" x2="110" y2="21" stroke="currentColor" stroke-width="2"/>
+                    <line x1="120" y1="6" x2="120" y2="24" stroke="currentColor" stroke-width="2"/>
+                    <line x1="130" y1="10" x2="130" y2="20" stroke="currentColor" stroke-width="2"/>
+                    <line x1="140" y1="7" x2="140" y2="23" stroke="currentColor" stroke-width="2"/>
+                    <line x1="150" y1="15" x2="200" y2="15" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ABOUT SECTION                                                         -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-20 sm:py-28 border-b border-ash bg-charcoal/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Editorial Headline & Mission Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-10 bg-white"></span>
+            <span class="font-display text-xs tracking-[0.3em] uppercase text-silver">About The Show</span>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-tight">
+            Real Stories. Unshakable Grace. <span class="font-script lowercase text-5xl sm:text-6xl font-normal block sm:inline text-white">His Witness.</span>
+          </h2>
+
+          <p class="text-silver text-base sm:text-lg leading-relaxed">
+            <strong class="text-white font-medium">His Witness Podcast</strong> was born out of late-night kitchen table conversations about what it truly means to live out faith when life isn't curated or picture-perfect.
+          </p>
+
+          <p class="text-silver text-base leading-relaxed">
+            Every week, we pull up two microphones to share honest testimonies, unpack scripture in everyday language, and sit with guests whose lives have been transformed by grace. Whether you are walking through a season of waiting, rebuilding after doubt, or looking for deeper community, there is a seat at this table for you.
+          </p>
+
+          <!-- Core Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-obsidian border border-ash">
+              <span class="font-display text-xl font-bold text-white block mb-1">01. Truth</span>
+              <p class="text-xs text-silver leading-relaxed">Biblically rooted conversations without clichés or pretension.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian border border-ash">
+              <span class="font-display text-xl font-bold text-white block mb-1">02. Testimony</span>
+              <p class="text-xs text-silver leading-relaxed">First-hand accounts of redemption, healing, and obedience.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian border border-ash">
+              <span class="font-display text-xl font-bold text-white block mb-1">03. Community</span>
+              <p class="text-xs text-silver leading-relaxed">Encouraging listeners to boldly share their own witness.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Promotional Duo Banner Card (Matches Image 1000026662.jpg) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-ash bg-obsidian shadow-2xl">
+            <div class="aspect-[4/4] sm:aspect-[16/15] w-full relative overflow-hidden bg-neutral-900">
+              <img 
+                src="1000026662.jpg" 
+                alt="His Witness Podcast Co-Hosts Promotional Portrait" 
+                class="w-full h-full object-cover grayscale contrast-110"
+                onerror="this.style.display='none'; document.getElementById('about-promo-fallback').classList.remove('hidden');"
+              />
+
+              <!-- Editorial Fallback Card if local asset isn't loaded -->
+              <div id="about-promo-fallback" class="hidden w-full h-full bg-gradient-to-b from-neutral-200 via-neutral-300 to-neutral-400 text-obsidian p-8 flex flex-col justify-between items-center text-center">
+                <div class="pt-2">
+                  <span class="block font-script text-5xl text-obsidian">His Witness</span>
+                  <span class="block font-display text-2xl font-bold tracking-[0.2em] uppercase text-obsidian -mt-2">PODCAST</span>
+                </div>
+                <div class="my-auto py-6 px-4 max-w-sm">
+                  <blockquote class="font-serif italic text-xl sm:text-2xl text-obsidian/90 leading-snug">
+                    “Every life carries a story of grace worth telling.”
+                  </blockquote>
+                </div>
+                <div class="w-full pb-2">
+                  <div class="flex items-center justify-center gap-3 text-xs font-display tracking-[0.3em] uppercase text-obsidian mb-2">
+                    <span class="h-px w-8 bg-obsidian"></span>
+                    <span>AIRING</span>
+                    <span class="h-px w-8 bg-obsidian"></span>
+                  </div>
+                  <div class="bg-obsidian text-white font-display text-lg sm:text-xl tracking-[0.25em] py-2 px-6 inline-block">
+                    JANUARY 2027
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Caption Strip -->
+            <div class="px-6 py-4 bg-charcoal border-t border-ash flex items-center justify-between text-xs text-silver">
+              <span class="uppercase tracking-widest font-display">Season 01 • Premiere</span>
+              <span class="text-white font-medium">New Episodes Every Thursday</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- HOSTS SECTION                                                         -->
+  <!-- ===================================================================== -->
+  <section id="hosts" class="py-20 sm:py-28 border-b border-ash studio-grain bg-white fg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+        <div class="inline-flex items-center gap-3">
+          <span class="h-px w-8 bg-dark"></span>
+          <span class="font-display text-xs tracking-[0.3em] uppercase text-silver">Behind The Mics</span>
+          <span class="h-px w-8 bg-dark"></span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight" style="color: black;">Meet Your Hosts</h2>
+        <p class="text-silver text-sm sm:text-base">
+          Two voices, one mission—bringing warmth, biblical curiosity, and sisterhood to every episode.
+        </p>
+      </div>
+
+      <!-- Two-Column Host Showcase (Matches Image 1000026675.jpg Portraits) -->
+        
+        <!-- HOST 1 CARD (Left portrait from 1000026675.jpg) -->
+      <div class="relative w-full bg-neutral-900 overflow-hidden">
+        <!-- Cropped / Object-positioned portrait from 1000026675.jpg -->
+	<image src="img/1000026662.jpg" class="w-100" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- EPISODES SECTION                                                      -->
+  <!-- ===================================================================== -->
+  <section id="episodes" class="py-20 sm:py-28 bg-charcoal/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-8 bg-white"></span>
+            <span class="font-display text-xs tracking-[0.3em] uppercase text-silver">Season 01 Lineup</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight">Episodes</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="inline-flex p-1.5 rounded-full bg-obsidian border border-ash self-start md:self-auto" role="tablist">
+          <button onclick="filterEpisodes('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-display tracking-widest uppercase bg-white text-obsidian transition-all cursor-pointer">
+            All (5)
+          </button>
+          <button onclick="filterEpisodes('trailer')" data-filter="trailer" class="filter-btn px-4 py-2 rounded-full text-xs font-display tracking-widest uppercase text-silver hover:text-white transition-all cursor-pointer">
+            Trailer
+          </button>
+          <button onclick="filterEpisodes('upcoming')" data-filter="upcoming" class="filter-btn px-4 py-2 rounded-full text-xs font-display tracking-widest uppercase text-silver hover:text-white transition-all cursor-pointer">
+            Upcoming
+          </button>
+        </div>
+      </div>
+
+      <!-- Episodes List Container (Populated via JS for interactive filtering & audio playback) -->
+      <div id="episodes-list" class="space-y-4">
+        <!-- Rendered dynamically by script -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-ash bg-obsidian pt-16 pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ash">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div>
+            <span class="block font-script text-4xl text-white">His Witness</span>
+            <span class="block font-display text-lg font-bold tracking-[0.25em] uppercase text-white -mt-1">PODCAST</span>
+          </div>
+          <p class="text-silver text-sm max-w-sm leading-relaxed">
+            Faith, testimony, and honest conversation. Premiering January 7, 2027 across all major podcast platforms.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display text-xs tracking-[0.25em] uppercase text-white">Navigation</h4>
+          <ul class="space-y-2 text-sm text-silver">
+            <li><a href="#about" class="hover:text-white transition-colors">About the Podcast</a></li>
+            <li><a href="#hosts" class="hover:text-white transition-colors">Meet the Hosts</a></li>
+            <li><a href="#episodes" class="hover:text-white transition-colors">Season 01 Episodes</a></li>
+          </ul>
+        </div>
+
+        <!-- Launch Newsletter Form -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-display text-xs tracking-[0.25em] uppercase text-white">Never Miss An Episode</h4>
+          <p class="text-xs text-silver">Receive a direct reminder when Episode 01 drops on January 7, 2027.</p>
+          <form id="footer-newsletter-form" class="flex gap-2 pt-1">
+            <input 
+              type="email" 
+              required 
+              placeholder="Enter your email" 
+              class="w-full px-4 py-2.5 rounded-full bg-charcoal border border-ash text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-white text-obsidian font-display font-semibold text-xs tracking-widest uppercase hover:bg-neutral-200 transition-colors shrink-0 cursor-pointer">
+              Join
+            </button>
+          </form>
+          <p id="footer-form-msg" class="text-xs text-white hidden pt-1"></p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>&copy; 2027 His Witness Podcast. All rights reserved.</p>
+        <p class="font-display tracking-widest uppercase text-silver">Launch Date: January 7, 2027</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT BOTTOM AUDIO PREVIEW PLAYER BAR                            -->
+  <!-- ===================================================================== -->
+  <div id="audio-player-bar" class="fixed bottom-0 inset-x-0 z-50 bg-charcoal/95 backdrop-blur-lg border-t border-ash transform translate-y-full transition-transform duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      
+      <!-- Active Track Info -->
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <div class="w-10 h-10 rounded-xl bg-obsidian border border-ash flex items-center justify-center shrink-0">
+          <div id="player-eq" class="flex items-end gap-0.5 h-4">
+            <span class="w-0.5 h-full bg-white eq-bar"></span>
+            <span class="w-0.5 h-full bg-white eq-bar"></span>
+            <span class="w-0.5 h-full bg-white eq-bar"></span>
+            <span class="w-0.5 h-full bg-white eq-bar"></span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p id="player-ep-label" class="text-[10px] font-display tracking-widest uppercase text-silver">EPISODE 00 • TRAILER</p>
+          <h4 id="player-ep-title" class="text-sm font-medium text-white truncate">Welcome to His Witness Podcast</h4>
+        </div>
+      </div>
+
+      <!-- Playback Controls & Scrubber -->
+      <div class="flex items-center gap-4 w-full sm:w-1/2 max-w-xl">
+        <button id="player-toggle-btn" onclick="togglePlayPause()" aria-label="Play or Pause" class="w-9 h-9 rounded-full bg-white text-obsidian flex items-center justify-center shrink-0 hover:bg-neutral-200 transition-colors cursor-pointer">
+          <svg id="icon-pause" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <svg id="icon-play" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <span id="player-current-time" class="text-xs font-mono text-silver w-10 text-right">0:00</span>
+        <div class="flex-1 h-1.5 bg-obsidian rounded-full overflow-hidden border border-ash cursor-pointer" onclick="scrubProgress(event)">
+          <div id="player-progress-bar" class="h-full bg-white w-0 transition-all duration-200"></div>
+        </div>
+        <span id="player-duration" class="text-xs font-mono text-silver w-10">02:45</span>
+      </div>
+
+      <!-- Close Player -->
+      <button onclick="closePlayer()" aria-label="Close Player" class="hidden sm:flex p-2 text-silver hover:text-white cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFY ME / SUBSCRIBE MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="notify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-charcoal border border-ash rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl space-y-6">
+      <button onclick="closeNotifyModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-full text-silver hover:text-white hover:bg-obsidian transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center space-y-2">
+        <span class="font-script text-4xl text-white block">His Witness</span>
+        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Premiere Launch List</h3>
+        <p class="text-xs sm:text-sm text-silver">
+          Be the first to listen when Season 01 airs on <strong class="text-white">January 7, 2027</strong>.
+        </p>
+      </div>
+
+      <form id="modal-notify-form" class="space-y-4">
+        <div>
+          <label for="notify-name" class="block text-xs font-display uppercase tracking-widest text-silver mb-1.5">First Name</label>
+          <input id="notify-name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ash text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"/>
+        </div>
+        <div>
+          <label for="notify-email" class="block text-xs font-display uppercase tracking-widest text-silver mb-1.5">Email Address</label>
+          <input id="notify-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ash text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"/>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-white text-obsidian font-display font-semibold text-sm tracking-widest uppercase hover:bg-neutral-200 transition-colors cursor-pointer">
+          Notify Me On Launch Day
+        </button>
+      </form>
+
+      <div id="modal-success-state" class="hidden text-center py-4 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-white text-obsidian mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4 class="font-display text-xl uppercase font-bold">You're On The List</h4>
+        <p class="text-sm text-silver">We'll send you an alert the moment Episode 01 goes live on January 7, 2027.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SCRIPT (COUNTDOWN, EPISODES, AUDIO PREVIEW, MODALS)       -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. EPISODE DATA
+    const episodes = [
+      {
+        id: 0,
+        number: "EP 00",
+        category: "trailer",
+        status: "Available Now",
+        date: "Official Trailer",
+        duration: "02:45",
+        durationSec: 165,
+        title: "Welcome to His Witness Podcast",
+        description: "Meet your hosts and hear the vision behind His Witness Podcast—why we started, what we’re praying for, and what to expect when Season 01 launches January 7, 2027."
+      },
+      {
+        id: 1,
+        number: "EP 01",
+        category: "upcoming",
+        status: "Premiere",
+        date: "Jan 7, 2027",
+        duration: "44:18",
+        durationSec: 2658,
+        title: "When God Rewrites the Script You Planned",
+        description: "In our premiere episode, we open up about the unexpected detours that stripped away self-reliance and taught us what true surrender looks like."
+      },
+      {
+        id: 2,
+        number: "EP 02",
+        category: "upcoming",
+        status: "Upcoming",
+        date: "Jan 14, 2027",
+        duration: "39:52",
+        durationSec: 2392,
+        title: "Faith in the Quiet Seasons",
+        description: "What do you hold onto when prayers feel unanswered? A candid conversation about spiritual endurance, scripture, and trusting God in the waiting room."
+      },
+      {
+        id: 3,
+        number: "EP 03",
+        category: "upcoming",
+        status: "Upcoming",
+        date: "Jan 21, 2027",
+        duration: "48:10",
+        durationSec: 2890,
+        title: "Unfiltered Grace: Letting Go of Performance",
+        description: "Breaking free from the pressure to appear spiritually put-together and stepping into the freedom of authentic fellowship."
+      },
+      {
+        id: 4,
+        number: "EP 04",
+        category: "upcoming",
+        status: "Upcoming",
+        date: "Jan 28, 2027",
+        duration: "42:05",
+        durationSec: 2525,
+        title: "Carrying Your Testimony Into Everyday Spaces",
+        description: "Practical ways to share your story with humility, courage, and love—at work, at home, and in your community."
+      }
+    ];
+
+    // 2. RENDER EPISODES LIST
+    let currentFilter = 'all';
+    let activeEpisodeId = null;
+    let isPlaying = false;
+    let currentSeconds = 0;
+    let playbackInterval = null;
+
+    function renderEpisodes(filter = 'all') {
+      currentFilter = filter;
+      const container = document.getElementById('episodes-list');
+      const filtered = filter === 'all' ? episodes : episodes.filter(ep => ep.category === filter);
+
+      container.innerHTML = filtered.map(ep => {
+        const isCurrent = activeEpisodeId === ep.id && isPlaying;
+        const isTrailer = ep.category === 'trailer';
+
+        return `
+          <div class="bg-obsidian border ${activeEpisodeId === ep.id ? 'border-white' : 'border-ash'} hover:border-white/50 rounded-2xl p-5 sm:p-6 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md bg-white text-obsidian font-display font-bold tracking-wider uppercase">${ep.number}</span>
+                <span class="px-2.5 py-0.5 rounded-md border border-ash bg-charcoal text-silver font-display tracking-widest uppercase">${ep.date}</span>
+                <span class="text-neutral-500 font-mono">${ep.duration}</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-semibold text-white tracking-wide">${ep.title}</h3>
+              <p class="text-sm text-silver leading-relaxed max-w-3xl">${ep.description}</p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0 pt-2 sm:pt-0">
+              <button 
+                onclick="playEpisode(${ep.id})" 
+                class="w-full sm:w-auto px-5 py-3 rounded-full ${isTrailer ? 'bg-white text-obsidian hover:bg-neutral-200' : 'bg-charcoal text-white border border-ash hover:border-white'} font-display text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                ${isCurrent 
+                  ? `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg> Pause Preview`
+                  : `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ${isTrailer ? 'Play Trailer' : 'Preview Teaser'}`
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterEpisodes(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-white', 'text-obsidian');
+          btn.classList.remove('text-silver');
+        } else {
+          btn.classList.remove('bg-white', 'text-obsidian');
+          btn.classList.add('text-silver');
+        }
+      });
+      renderEpisodes(filter);
+    }
+
+    // 3. SIMULATED AUDIO PREVIEW PLAYER
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function playEpisode(id) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+
+      if (activeEpisodeId === id) {
+        togglePlayPause();
+        return;
+      }
+
+      activeEpisodeId = id;
+      currentSeconds = 0;
+      isPlaying = true;
+
+      document.getElementById('player-ep-label').textContent = `${ep.number} • ${ep.date}`;
+      document.getElementById('player-ep-title').textContent = ep.title;
+      document.getElementById('player-duration').textContent = ep.duration;
+      document.getElementById('audio-player-bar').classList.remove('translate-y-full');
+
+      updatePlayerUI();
+      startTimer();
+      renderEpisodes(currentFilter);
+    }
+
+    function togglePlayPause() {
+      if (activeEpisodeId === null) return;
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+      if (isPlaying) {
+        startTimer();
+      } else {
+        clearInterval(playbackInterval);
+      }
+      renderEpisodes(currentFilter);
+    }
+
+    function updatePlayerUI() {
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+      const eqBars = document.querySelectorAll('.eq-bar');
+
+      if (isPlaying) {
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+        eqBars.forEach(b => b.style.animationPlayState = 'running');
+      } else {
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+        eqBars.forEach(b => b.style.animationPlayState = 'paused');
+      }
+    }
+
+    function startTimer() {
+      clearInterval(playbackInterval);
+      const ep = episodes.find(e => e.id === activeEpisodeId);
+      playbackInterval = setInterval(() => {
+        if (!isPlaying || !ep) return;
+        currentSeconds += 1;
+        if (currentSeconds >= ep.durationSec) {
+          currentSeconds = 0;
+          isPlaying = false;
+          updatePlayerUI();
+          clearInterval(playbackInterval);
+          renderEpisodes(currentFilter);
+        }
+        document.getElementById('player-current-time').textContent = formatTime(currentSeconds);
+        const pct = Math.min(100, (currentSeconds / ep.durationSec) * 100);
+        document.getElementById('player-progress-bar').style.width = `${pct}%`;
+      }, 1000);
+    }
+
+    function scrubProgress(e) {
+      const ep = episodes.find(e => e.id === activeEpisodeId);
+      if (!ep) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      currentSeconds = Math.floor(ratio * ep.durationSec);
+      document.getElementById('player-current-time').textContent = formatTime(currentSeconds);
+      document.getElementById('player-progress-bar').style.width = `${ratio * 100}%`;
+    }
+
+    function closePlayer() {
+      isPlaying = false;
+      activeEpisodeId = null;
+      clearInterval(playbackInterval);
+      document.getElementById('audio-player-bar').classList.add('translate-y-full');
+      renderEpisodes(currentFilter);
+    }
+
+    // 4. LIVE COUNTDOWN TO JANUARY 7, 2027
+    function updateCountdown() {
+      const launchDate = new Date('2027-01-07T08:00:00-05:00').getTime();
+      const now = new Date().getTime();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // 5. MODAL & FORM HANDLERS
+    function openNotifyModal() {
+      const modal = document.getElementById('notify-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNotifyModal() {
+      const modal = document.getElementById('notify-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('modal-notify-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.classList.add('hidden');
+      document.getElementById('modal-success-state').classList.remove('hidden');
+    });
+
+    document.getElementById('footer-newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const msg = document.getElementById('footer-form-msg');
+      msg.textContent = "Thank you! You'll be notified on January 7, 2027.";
+      msg.classList.remove('hidden');
+      this.reset();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderEpisodes('all');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
